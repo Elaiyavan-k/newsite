@@ -1,0 +1,51 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A product available for billing in the Artie Printz inventory.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "The name of the product." },
+        "price": { "type": "number", "description": "The price of the product in ₹." },
+        "category": { "type": "string", "enum": ["T-shirt", "Poster", "Magazine"], "description": "The category of the product." }
+      },
+      "required": ["name", "price", "category"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "A completed sale record for Artie Printz.",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string", "format": "date-time", "description": "The timestamp when the order was placed." },
+        "customerName": { "type": "string", "description": "The name of the customer." },
+        "phoneNumber": { "type": "string", "description": "The customer's phone number (India format)." },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "quantity": { "type": "number" },
+              "price": { "type": "number" }
+            }
+          },
+          "description": "The list of items in the order."
+        },
+        "total": { "type": "number", "description": "The total amount of the order." },
+        "notes": { "type": "string", "description": "Optional notes for the order." },
+        "status": { "type": "string", "enum": ["Pending", "Shipped", "Delivered", "Cancelled"], "description": "The current status of the order." }
+      },
+      "required": ["date", "customerName", "phoneNumber", "items", "total", "status"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Collection of products in the inventory."
+    },
+    "/orders/{orderId}": {
+      "schema": "Order",
+      "description": "Collection of completed orders."
+    }
+  }
+}
